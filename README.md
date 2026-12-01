@@ -15,9 +15,9 @@
 
 | Membre (NOM, prénom) | Compte GitHub |
 |---|---|
-| … | @… |
-| … | @… |
-| … | @… |
+| THIA Félicien | @FelixTh007 |
+| RAHELIARINIRINA Valisoa Julie | @Valisoa11 |
+| RANDRIANARIVELO Tesni | @… |
 
 | | |
 |---|---|
