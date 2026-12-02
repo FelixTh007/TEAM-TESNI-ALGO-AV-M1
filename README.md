@@ -11,7 +11,7 @@
 
 # Sac à dos 0–1 — compte rendu
 
-**Groupe :** … 3 étudiants  · **Mention et niveau :** M1 - IGGLIA
+**Groupe :**  3 étudiants  · **Mention et niveau :** M1 - IGGLIA
 
 | Membre (NOM, prénom) | Compte GitHub |
 |---|---|
