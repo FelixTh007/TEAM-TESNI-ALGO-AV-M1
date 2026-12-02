@@ -1,6 +1,10 @@
+#Pour cette premiere partie, on a utiliser le LLM pour nous aider a mieux comprendre le foncionnement en illusrtant a des plusieurs 
+#exemples pour nous aider a mieux comprendre et surtout les mots compliques. et de plus pour nous faire souvenir aussi certains 
+#code car on a tendance toujours a melanger la facon dont on ecrit les codes alors certains langage c est different de l autre
+
 import csv
 import random
-from fonction import valider, tentative, solveurBudget, tauxSucce
+from fonction import valider,tentative,solveurBudget,tauxSucce
 #Instance cours3
 noms = ["A","B","C"]
 w = [4,3,3]     

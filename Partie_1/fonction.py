@@ -21,8 +21,8 @@ def valider(w,v,K,V,indice):
         return False,"valeur trop petite"
     return True,"valide"
  
-def choisir(candidats,rng):
-    return rng.choice(candidats)
+def choisir(poid,rng):
+    return rng.choice(poid)
  
 def tentative(w,v,K,V,rng):
     n=len(w)
@@ -41,15 +41,15 @@ def tentative(w,v,K,V,rng):
                 return temoin
             return None
  
-        candidats=[]
+        poid=[]
         for j in range(n):
             if x[j] == 0 and w[j]+poid <= K:
-                candidats.append(j)
+                poid.append(j)
  
-        if len(candidats) == 0:
+        if len(poid) == 0:
             return None
 
-        j=choisir(candidats,rng)
+        j=choisir(poid,rng)
         x[j]=1
         poid=poid+w[j]
         valeur=valeur+v[j]
