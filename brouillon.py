@@ -89,21 +89,21 @@ def choisir(candidats, probabilites,u):
 
       return candidats[len(candidats)-1]
 
-resultats = {
-      "A": 0,
-      "B": 0,
-      "C": 0
-}
-candidats = ["A", "B", "C"]
-probabilites = [0.5, 0.3, 0.2]
+# resultats = {
+#       "A": 0,
+#       "B": 0,
+#       "C": 0
+# }
+# candidats = ["A", "B", "C"]
+# probabilites = [0.5, 0.3, 0.2]
 
-objets = {
-    "A": [5, 12],
-    "B": [3, 8],
-    "C": [3, 8],
-    "D": [2, 3],
-    "E": [2, 3],
-}
+# objets = {
+#     "A": [5, 12],
+#     "B": [3, 8],
+#     "C": [3, 8],
+#     "D": [2, 3],
+#     "E": [2, 3],
+# }
 
 def scoreDensite(dicitonnaire):
       valeurRetour = []
@@ -145,6 +145,44 @@ def AssemblageMethode(objets,objetsDejaSelect,poidsActuel,capaciteMaximal,temper
       return choisir(candidats=newObjet,probabilites=newProbabiliteCandidat,u=random.random())
 
 
+# objets = {
+#     "A": [5, 12],
+#     "B": [3, 8],
+#     "C": [3, 8],
+#     "D": [2, 3],
+#     "E": [2, 3]
+# }
+
+# print(AssemblageMethode(
+#       objets=objets,
+#       objetsDejaSelect=["B"],
+#       poidsActuel=3,
+#       capaciteMaximal=6,
+#       temperature=0.2
+# ))
+
+# 7em etape 
+
+
+def construireSacADos(objets, capacite, temperature):
+
+      objetsSelectionnes = []
+      poidsActuel = 0
+      valeurActuelle = 0
+
+      while True:
+
+            # 1. Sélectionner un nouvel objet avec AssemblageMethode()
+
+            objetToAdd = AssemblageMethode(objets=objets,objetsDejaSelect=objetsSelectionnes,poidsActuel=poidsActuel,capaciteMaximal=capacite,temperature=temperature)
+            if objetToAdd == None:
+                  break
+            objetsSelectionnes.append(objetToAdd)
+            poidsActuel += objets[objetToAdd][0]
+            valeurActuelle += objets[objetToAdd][1]
+
+      return objetsSelectionnes, poidsActuel, valeurActuelle
+
 objets = {
     "A": [5, 12],
     "B": [3, 8],
@@ -153,11 +191,43 @@ objets = {
     "E": [2, 3]
 }
 
-print(AssemblageMethode(
-      objets=objets,
-      objetsDejaSelect=["B"],
-      poidsActuel=3,
-      capaciteMaximal=6,
-      temperature=0.2
-))
-      
+capacite = 6
+temperature = 0.2
+
+# print(construireSacADos(objets=objets,capacite=capacite,temperature=temperature))
+
+def verifierSac(objets, objetsSelectionnes, poidsActuel, valeurActuelle, capacite):
+      sommeVal = 0
+      sommePoids = 0
+      for alpha in objetsSelectionnes:
+            sommeVal += objets[alpha][1] 
+            sommePoids += objets[alpha][0]
+      if valeurActuelle != sommeVal or capacite < poidsActuel or poidsActuel != sommePoids: 
+            return False
+      return True
+
+sac, poids, valeur = construireSacADos(objets, capacite, temperature)
+
+print(verifierSac(objets, sac, poids, valeur, capacite))
+
+
+def experimenter(objets, capacite, temperature, nombreEssais, objectif):
+      sacValides = 0
+      sacReussi = 0
+      for i in range (nombreEssais):
+            sac,poids,valeur = construireSacADos(objets,capacite,temperature)
+            if(verifierSac(objets,sac,poids,valeur,capacite)):
+                  sacValides+=1
+            if valeur >= objectif:
+                  sacReussi+=1
+      tauxValidite = round(sacValides / nombreEssais * 100, 3)
+      tauxReussite = round(sacReussi / nombreEssais * 100, 3)
+
+      return tauxValidite, tauxReussite
+
+
+nombreEssais = 1000
+objectif = 15
+print(experimenter(objets,capacite,temperature,nombreEssais,objectif))
+
+temperatures = [0.1, 0.2, 0.5, 1, 2, 5, 10]
