@@ -15,6 +15,7 @@ diction = {
       "name" : ["A","B","C","D"]
 }
 
+
 #  for key in diction:
 #       print(diction[key][1])
 
@@ -184,7 +185,8 @@ def construireSacADos(objets, capacite, temperature):
       return objetsSelectionnes, poidsActuel, valeurActuelle
 
 objets = {
-    "A": [5, 12],
+#     "A": [5, 12],
+    "A": [5, 14],
     "B": [3, 8],
     "C": [3, 8],
     "D": [2, 3],
@@ -226,8 +228,33 @@ def experimenter(objets, capacite, temperature, nombreEssais, objectif):
       return tauxValidite, tauxReussite
 
 
-nombreEssais = 1000
-objectif = 15
-print(experimenter(objets,capacite,temperature,nombreEssais,objectif))
+# nombreEssais = 1000
+# objectif = 15
+# print(experimenter(objets,capacite,temperature,nombreEssais,objectif))
 
-temperatures = [0.1, 0.2, 0.5, 1, 2, 5, 10]
+# temperatures = [0.1, 0.2, 0.5, 1, 2, 5, 10]
+# temperatures = [0.01, 0.02, 0.05, 0.1]
+
+graines = [42, 123, 456, 789, 2026]
+
+temperatures = [0.28, 0.30, 0.32, 0.34, 0.36]
+
+for temperature in temperatures:
+      resultats = []
+
+      for graine in graines:
+            random.seed(graine)
+
+            taux = experimenter(
+                  objets,
+                  capacite,
+                  temperature,
+                  10000,
+                  15
+            )
+
+            resultats.append(taux[1])
+
+      moyenne = sum(resultats) / len(resultats)
+
+      print(temperature, resultats, round(moyenne, 3))
