@@ -1,0 +1,10 @@
+instance,politique,temperature,graine,tentatives,succes,taux_pct
+qualite_6,uniforme,0,101,300,248,82.66666666666667
+qualite_6,uniforme,0,202,300,258,86.0
+qualite_6,uniforme,0,303,300,245,81.66666666666667
+qualite_6,glouton_valeur,0,101,300,0,0.0
+qualite_6,glouton_valeur,0,202,300,0,0.0
+qualite_6,glouton_valeur,0,303,300,0,0.0
+qualite_6,glouton_densite,0,101,300,300,100.0
+qualite_6,glouton_densite,0,202,300,300,100.0
+qualite_6,glouton_densite,0,303,300,300,100.0
