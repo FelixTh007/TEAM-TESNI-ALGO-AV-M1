@@ -1,6 +1,9 @@
 """ NOTRE UTILISATION DE L'IA se presente par le fait qu'on l'utilise pour bien apprendre au lieu de faire notre boulot meme les plus faciles a notre place,
       cette section et dedier sur l'exploration des foncitons en python, la source de certaine code, et aussi l'apprentissage des methodes, greedy et softmax sur les
       decisions
+
+      le prompt etait, de nous apprendre ce que voudrais dire les mots compliquee, comme graines et le reste, et puis de donnner une serie d'exercice de niveau 1 a 10 
+      pour pouvoir etre indepandant des IA durant la conception 
  """
 
 
@@ -125,17 +128,36 @@ def objetAdmissible(dictionnaire, objetDejaCible,poidsActuel,capacite):
       return objetRetour 
 
 
-def scoreCandidatsAdmissibles(objets, candidats):
+def scoreCandidatsAdmissibles(objets, candidats):    
+      return [(objets[alpha][1] / objets[alpha][0]) for alpha in candidats]
+      
 
-      scoreRetour = []
+def probabilitesCandidats(objets, candidats, temperature=1):
+      score = scoreCandidatsAdmissibles(objets=objets,candidats=candidats)
+      softmaxScore  = softmax(score,temperatures=temperature)
+      return softmaxScore
 
-      # Parcourir les candidats
-      candidatDensite = 0
-      for alpha in candidats:
-                  candidatDensite = objets[alpha][1] / objets[alpha][1]
+def AssemblageMethode(objets,objetsDejaSelect,poidsActuel,capaciteMaximal,temperature):
+      newObjet = objetAdmissible(objets,objetDejaCible=objetsDejaSelect,poidsActuel=poidsActuel,capacite=capaciteMaximal)
+      if not newObjet:
+            return None
+      newProbabiliteCandidat = probabilitesCandidats(objets=objets,candidats=newObjet,temperature=temperature)
+      return choisir(candidats=newObjet,probabilites=newProbabiliteCandidat,u=random.random())
 
-            # Recuperer le poids et la valeur
-            # Calculer la densite
-            # Ajouter le score a scoreRetour
 
-      return scoreRetour
+objets = {
+    "A": [5, 12],
+    "B": [3, 8],
+    "C": [3, 8],
+    "D": [2, 3],
+    "E": [2, 3]
+}
+
+print(AssemblageMethode(
+      objets=objets,
+      objetsDejaSelect=["B"],
+      poidsActuel=3,
+      capaciteMaximal=6,
+      temperature=0.2
+))
+      
